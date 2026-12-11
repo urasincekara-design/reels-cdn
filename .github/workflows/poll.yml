@@ -1,0 +1,14 @@
+name: taktik-dm-poll
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Answer keyword comments
+        env:
+          POLL_KEY: ${{ secrets.POLL_KEY }}
+        run: curl -s --max-time 60 "https://taktikai-rehber.vercel.app/api/poll?key=${POLL_KEY}" || true
