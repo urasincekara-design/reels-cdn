@@ -1,0 +1,28 @@
+name: taktik-story-publish
+# Any NEW image pushed to s/ (e.g. s/2026-12-13-1.jpg) is published as an Instagram story on taktik.ai.
+on:
+  push:
+    branches: [main]
+    paths: ["s/**.jpg"]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Publish new story images in order
+        run: |
+          sleep 20   # let raw.githubusercontent.com see the new files
+          FILES=$(git diff --name-only --diff-filter=A "${{ github.event.before }}" "${{ github.sha }}" -- 's/*.jpg' | sort)
+          echo "new: $FILES"
+          for f in $FILES; do
+            TOKEN=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=taktik-poll" | jq -r .value)
+            # image_url must start with .../reels-cdn/main/s/ (server-side allowlist)
+            URL=$(jq -rn --arg u "https://raw.githubusercontent.com/${{ github.repository }}/main/$f" '$u|@uri')
+            echo "publishing $f"; curl -s --max-time 90 -H "Authorization: Bearer $TOKEN" "https://taktikai-rehber.vercel.app/api/admin?action=story&image_url=$URL"; echo
+            sleep 5
+          done
