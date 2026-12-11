@@ -2,8 +2,12 @@
 spec: {"date": "12 ARALIK 2026", "tag": "BİLİM", "title": "...", "bullets": ["..",".."], "source": "Kaynak: ..."}"""
 import json, sys
 from PIL import Image, ImageDraw, ImageFont
+import os
 F = '/usr/share/fonts/opentype/inter/Inter-%s.otf'
-font = lambda w, s: ImageFont.truetype(F % w, s)
+FALLBACK = {'Black': 'DejaVuSans-Bold', 'Bold': 'DejaVuSans-Bold', 'SemiBold': 'DejaVuSans-Bold', 'Medium': 'DejaVuSans'}
+def font(w, s):
+    if os.path.exists(F % w): return ImageFont.truetype(F % w, s)
+    return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/%s.ttf' % FALLBACK[w], int(s * 0.92))
 PAPER, INK, BLUE, CORAL, YEL, GREEN, WHITE = (243,237,226), (20,20,20), (58,91,255), (255,90,60), (255,210,63), (37,194,110), (255,255,255)
 W, H = 1080, 1920
 
