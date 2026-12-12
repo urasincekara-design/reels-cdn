@@ -1,6 +1,46 @@
 // taktik.ai rehberi: araç listesi. EN YENİ EN ÜSTTE. Her yeni videoda en üste bir kayıt ekle.
 window.TOOLS = [
   {
+    kw: "TARAYICI", n: 7, date: "2026-12-12",
+    title: "Playwright MCP: Claude Code'a kendi tarayıcısı",
+    tag: "MCP sunucusu",
+    what: "Microsoft'un resmî MCP sunucusu. Claude Code gerçek bir tarayıcı açar; sayfaya girer, tıklar, form doldurur, sonucu okur. Ekran görüntüsüne değil sayfanın yapısına (erişilebilirlik ağacı) baktığı için hızlı ve isabetli çalışır. Açık kaynak ve ücretsiz.",
+    link: "https://github.com/microsoft/playwright-mcp",
+    steps: [
+      { t: "Claude Code'a ekle (Node.js 18+ gerekir):", c: "claude mcp add playwright npx @playwright/mcp@latest" },
+      { t: "Claude Code'u aç ve eklendiğini kontrol et:", c: "/mcp" },
+      { t: "Dene, örnek istek:", c: "Playwright ile localhost:3000'i aç, kayıt formunu test et, hata varsa düzelt." }
+    ],
+    tip: "Tarayıcı varsayılan olarak görünür açılır. Arka planda çalışsın istersen komutun sonuna --headless ekle."
+  },
+  {
+    kw: "TOKEN", n: 6, date: "2026-12-12",
+    title: "ccusage: Claude Code'a ne kadar harcıyorsun?",
+    tag: "Terminal aracı",
+    what: "Bilgisayarındaki Claude Code kayıtlarını okuyup günlük, aylık ve oturum bazında token kullanımını ve dolar karşılığını tablo halinde gösterir. blocks komutu 5 saatlik kullanım pencerelerini gösterir.",
+    link: "https://github.com/ryoppippi/ccusage",
+    steps: [
+      { t: "Günlük rapor (kurulum gerekmez, Node.js yeterli):", c: "npx ccusage@latest" },
+      { t: "Aylık rapor:", c: "npx ccusage@latest monthly" },
+      { t: "Oturum (sohbet) bazında:", c: "npx ccusage@latest session" },
+      { t: "5 saatlik pencereler, canlı takip:", c: "npx ccusage@latest blocks --live" }
+    ],
+    tip: "İnternetsiz çalıştırmak için sona --offline ekle; fiyatları önbellekten hesaplar."
+  },
+  {
+    kw: "CONTEXT", n: 5, date: "2026-12-12",
+    title: "Context7: Claude'a güncel doküman",
+    tag: "MCP sunucusu",
+    what: "Claude kod yazarken kullandığın kütüphanenin en güncel, sürüme özel dokümanını ve örneklerini anında getirir. Uydurma fonksiyon ve eski kod azalır.",
+    link: "https://github.com/upstash/context7",
+    steps: [
+      { t: "Otomatik kurulum (Node.js 22.13+ gerekir), sihirbazda Claude Code'u seç:", c: "npx ctx7 setup" },
+      { t: "Ya da elle MCP olarak ekle:", c: "claude mcp add --transport http context7 https://mcp.context7.com/mcp" },
+      { t: "Kullanım: isteğinin sonuna ekle", c: "use context7" }
+    ],
+    tip: "Daha yüksek limit için context7.com/dashboard'dan ücretsiz anahtar alabilirsin. CLAUDE.md'ye 'kütüphane sorularında Context7 kullan' kuralı yazarsan her seferinde yazmana gerek kalmaz."
+  },
+  {
     kw: "AJAN", n: 4, date: "2026-12-11",
     title: "100+ hazır Claude ajanı",
     tag: "Claude Code",

@@ -4,6 +4,9 @@ Instagram'da **@taktik.ai** videolarında gösterilen araçlar burada. En yenisi
 
 | Video | Ne işe yarar | Link |
 |---|---|---|
+| 🌐 Playwright MCP (TARAYICI) | Claude Code'a kendi tarayıcısını verir: siteyi açar, tıklar, form doldurur, test eder. Kurulum: `claude mcp add playwright npx @playwright/mcp@latest` | https://github.com/microsoft/playwright-mcp |
+| 💸 ccusage (TOKEN) | Claude Code'da ne kadar token ve dolar harcadığını gösterir. Kurulum gerekmez: `npx ccusage@latest` | https://github.com/ryoppippi/ccusage |
+| 📚 Context7 (CONTEXT) | Claude'a kütüphanelerin en güncel dokümanını getirir. Kurulum: `npx ctx7 setup` | https://github.com/upstash/context7 |
 | 🤖 100+ Claude ajanı (AJAN) | Claude Code'a hazır uzman ajanlar: kod incelemeci, test yazarı, DevOps… `.md` dosyalarını `~/.claude/agents/` klasörüne kopyala. | https://github.com/VoltAgent/awesome-claude-code-subagents |
 | ⚡ Superpowers (SÜPER) | Claude Code'a planlama, test ve hata ayıklama alışkanlıkları kazandıran eklenti. Kurulum: `/plugin install superpowers@claude-plugins-official` | https://github.com/obra/superpowers |
 | 🧩 Claude Skills (SKILL) | Anthropic'in resmi skill deposu: Excel, PDF, sunum, tasarım… Kurulum: `/plugin marketplace add anthropics/skills` | https://github.com/anthropics/skills |
