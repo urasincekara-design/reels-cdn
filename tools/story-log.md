@@ -4,3 +4,4 @@
 - 2026-12-12 · OpenAI GPT-6.3 Astra tanıtıldı (yerel ses/video anlama, Codex kalıcı mod, 3x kullanım) · s/2026-12-12-3.jpg
 - 2026-12-12 · Claude Duet bekleme listesi kalktı (önizlemeden çıktı, 150+ ülke, AEA/İngiltere/İsviçre hariç) · s/2026-12-12-4.jpg
 - 2026-12-12 · Unitree RobotSkills açık kaynak (AI ajanlarıyla robot görevleri, 10 yetenek, Apache 2.0) · s/2026-12-12-5.jpg
+- 2026-12-13 · Gemini eklentileri (Verimlilik, Seyahat, İşletme; @ ile çağrılıyor, vize kontrolü, kademeli dağıtım) · s/2026-12-13-1.jpg
