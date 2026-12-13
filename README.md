@@ -4,6 +4,7 @@ Instagram'da **@taktik.ai** videolarında gösterilen araçlar burada. En yenisi
 
 | Video | Ne işe yarar | Link |
 |---|---|---|
+| 🔥 Claude Code limit rehberi (LİMİT) | Limitini en çok ne yiyor? Modeli başta seç, kullanmadığın MCP sunucularını kapat, iş bitince `/clear` yaz, `/context` ile neyin yüklendiğine bak. Kaynak: Anthropic'in kendi yazısı. | https://claude.com/blog/maximizing-the-value-of-your-claude-code-sessions |
 | 📄 MarkItDown (DOSYA) | PDF, Word, Excel ve PowerPoint dosyalarını yapay zekânın rahat okuduğu Markdown'a çevirir. Kurulum: `pip install 'markitdown[all]'` | https://github.com/microsoft/markitdown |
 | 📦 Gitingest (REPO) | GitHub adresinde `hub` yerine `ingest` yaz: proje tek metin olur, yapay zekâya yapıştır. Terminal için: `pip install gitingest` | https://github.com/coderamp-labs/gitingest |
 | 🌐 Playwright MCP (TARAYICI) | Claude Code'a kendi tarayıcısını verir: siteyi açar, tıklar, form doldurur, test eder. Kurulum: `claude mcp add playwright npx @playwright/mcp@latest` | https://github.com/microsoft/playwright-mcp |
