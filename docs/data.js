@@ -1,6 +1,48 @@
 // taktik.ai rehberi: araç listesi. EN YENİ EN ÜSTTE. Her yeni videoda en üste bir kayıt ekle.
 window.TOOLS = [
   {
+    kw: "LİMİT", alt: ["LIMIT", "LİMIT", "LIMİT"], n: 10, date: "2026-12-13",
+    title: "Claude Code limitini yakan 3 hata",
+    tag: "Claude Code",
+    what: "Anthropic'in kendi yazısına göre limitini en çok şunlar yiyor: sohbetin ortasında model değiştirmek (önbellek boşa gider, uzun sohbet tam fiyatla baştan okunur), kullanmadığın MCP sunucularını açık bırakmak (araç tanımları her istekte gider) ve iş bitince sohbeti temizlememek (eski sohbetin tamamı her mesajda yeniden gönderilir).",
+    link: "https://claude.com/blog/maximizing-the-value-of-your-claude-code-sessions",
+    steps: [
+      { t: "Modeli sohbetin başında seç, ortada değiştirme. Değiştireceksen önce /clear yaz:", c: "/model" },
+      { t: "O oturumda kullanmadığın MCP sunucularını kapat:", c: "/mcp" },
+      { t: "Bir iş bitip yenisine geçerken sohbeti temizle:", c: "/clear" },
+      { t: "Yeni bir oturumda her mesajda neyin yüklendiğini tek ekranda gör:", c: "/context" }
+    ],
+    tip: "Aynı işe devam edeceksen /clear yerine /compact yaz: sohbeti özetler, gerisini atar. Mola vermeden önce yapmak daha ucuzdur."
+  },
+  {
+    kw: "DOSYA", n: 9, date: "2026-12-13",
+    title: "MarkItDown: dosyayı yapay zekânın diline çevir",
+    tag: "Terminal aracı + MCP",
+    what: "Microsoft'un ücretsiz, açık kaynak aracı. PDF, Word, Excel ve PowerPoint dosyalarını Markdown'a çevirir; başlıklar, listeler ve tablolar düzgün kalır. Yapay zekâ Markdown'ı rahat okur, sen de daha az token harcarsın.",
+    link: "https://github.com/microsoft/markitdown",
+    steps: [
+      { t: "Kur (Python 3.10+ gerekir):", c: "pip install 'markitdown[all]'" },
+      { t: "Dosyayı çevir:", c: "markitdown rapor.pdf > rapor.md" },
+      { t: "Claude'a MCP olarak bağla, dosyaları kendisi çevirsin:", c: "pip install markitdown-mcp" },
+      { t: "", c: "claude mcp add markitdown -- markitdown-mcp" }
+    ],
+    tip: "Taranmış (resim) PDF'lerde metin çıkmayabilir; önce OCR'dan geçir."
+  },
+  {
+    kw: "REPO", n: 8, date: "2026-12-13",
+    title: "Gitingest: GitHub projesini tek metne çevir",
+    tag: "Web + terminal aracı",
+    what: "GitHub adresindeki \"hub\" kelimesini \"ingest\" yap: proje klasör yapısıyla birlikte tek bir metne dönüşür. Kopyala, Claude'a ya da ChatGPT'ye yapıştır, \"Bu proje nasıl çalışıyor?\" diye sor. Kaç token tuttuğunu da gösterir, modelin bağlam penceresine sığıp sığmayacağını görürsün. Açık kaynak ve ücretsiz.",
+    link: "https://github.com/coderamp-labs/gitingest",
+    steps: [
+      { t: "Tarayıcıda: adres çubuğunda github.com'u gitingest.com yap.", c: "https://gitingest.com/kullanici/proje" },
+      { t: "Terminalde kullanmak için kur:", c: "pip install gitingest" },
+      { t: "Bir depoyu ya da bulunduğun klasörü digest.txt dosyasına çevir:", c: "gitingest https://github.com/kullanici/proje" },
+      { t: "", c: "gitingest ." }
+    ],
+    tip: "Büyük projelerde token sayısına bak; sığmıyorsa sadece ilgili klasörün adresini ver."
+  },
+  {
     kw: "TARAYICI", n: 7, date: "2026-12-12",
     title: "Playwright MCP: Claude Code'a kendi tarayıcısı",
     tag: "MCP sunucusu",
