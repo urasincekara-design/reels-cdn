@@ -4,6 +4,8 @@ Instagram'da **@taktik.ai** videolarında gösterilen araçlar burada. En yenisi
 
 | Video | Ne işe yarar | Link |
 |---|---|---|
+| 📄 MarkItDown (DOSYA) | PDF, Word, Excel ve PowerPoint dosyalarını yapay zekânın rahat okuduğu Markdown'a çevirir. Kurulum: `pip install 'markitdown[all]'` | https://github.com/microsoft/markitdown |
+| 📦 Gitingest (REPO) | GitHub adresinde `hub` yerine `ingest` yaz: proje tek metin olur, yapay zekâya yapıştır. Terminal için: `pip install gitingest` | https://github.com/coderamp-labs/gitingest |
 | 🌐 Playwright MCP (TARAYICI) | Claude Code'a kendi tarayıcısını verir: siteyi açar, tıklar, form doldurur, test eder. Kurulum: `claude mcp add playwright npx @playwright/mcp@latest` | https://github.com/microsoft/playwright-mcp |
 | 💸 ccusage (TOKEN) | Claude Code'da ne kadar token ve dolar harcadığını gösterir. Kurulum gerekmez: `npx ccusage@latest` | https://github.com/ryoppippi/ccusage |
 | 📚 Context7 (CONTEXT) | Claude'a kütüphanelerin en güncel dokümanını getirir. Kurulum: `npx ctx7 setup` | https://github.com/upstash/context7 |
